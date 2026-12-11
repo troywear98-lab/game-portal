@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #101522;
+      color: #f4f6fb;
+      font: 16px/1.5 system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      background: #192235;
+      border-bottom: 1px solid #303d55;
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #4778f5;
+      color: white;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    main {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 24px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .notice {
+      color: #cbd5e5;
+      background: #192235;
+      border: 1px solid #303d55;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .game-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
+      border: 1px solid #3a4965;
+      border-radius: 12px;
+      background: #080c14;
+      overflow: hidden;
+    }
+    iframe { width: 100%; height: 100%; border: 0; }
+    footer { padding: 14px; text-align: center; color: #9eabc1; font-size: .85rem; }
+    @media (max-width: 600px) {
+      header { padding: 13px 15px; }
+      .game-frame { min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Game Portal</h1>
+    <button id="fullscreenButton" type="button">Full screen</button>
+  </header>
+
+  <main>
+    <div class="notice">
+      This is your GitHub Pages game portal. Add an embed URL only for a game
+      whose owner permits embedding and that your school allows you to access.
+    </div>
+
+    <section class="game-frame" id="gameFrame" aria-label="Game area">
+      <iframe
+        title="Embedded game"
+        src="about:blank"
+        loading="lazy"
+        allow="fullscreen; gamepad"
+        allowfullscreen>
+      </iframe>
+    </section>
+  </main>
+
+  <footer>Hosted with GitHub Pages</footer>
+
+  <script>
+    const frame = document.querySelector("#gameFrame");
+    document.querySelector("#fullscreenButton").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await frame.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch {
+        alert("Full screen isn't available in this browser.");
+      }
+    });
+  </script>
+</body>
+</html>
